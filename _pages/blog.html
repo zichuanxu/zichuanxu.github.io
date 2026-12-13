@@ -20,11 +20,11 @@ sitemap: true
   <section class="page-head" aria-labelledby="blog-title">
     <div class="wrap">
       <header class="sec-head rv">
-        <span class="idx" aria-hidden="true">[ 06<sup>*</sup> ]</span>
         <h1 id="blog-title">Blog</h1>
-        <span class="rule"></span><span class="count caps">{{ site.posts.size | prepend: '0' | slice: -2, 2 }} {% if site.posts.size == 1 %}post{% else %}posts{% endif %}</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="sec-meta">{{ site.posts.size }} {% if site.posts.size == 1 %}post{% else %}posts{% endif %}</span>
       </header>
-      <p class="tools rv"><a class="pill sm" href="/feed.xml">RSS feed</a></p>
+      <p class="tools rv"><a class="pill" href="/feed.xml">RSS feed</a></p>
     </div>
   </section>
 
@@ -41,7 +41,7 @@ sitemap: true
     </div>
   </section>
   {%- else %}
-  <section class="sec"><div class="wrap"><p class="caps">Nothing published yet.</p></div></section>
+  <section class="sec"><div class="wrap"><p class="sec-meta">Nothing published yet.</p></div></section>
   {%- endfor %}
 </main>
 

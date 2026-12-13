@@ -2,16 +2,22 @@
   <div class="wrap">
     <div class="in">
       <div>
-        <p class="links"><a href="mailto:zichuanxu28@gmail.com">Email</a><i aria-hidden="true">/</i><a href="https://github.com/zichuanxu" target="_blank" rel="me noopener">GitHub</a><i aria-hidden="true">/</i><a href="https://www.linkedin.com/in/zichuanxu/" target="_blank" rel="me noopener">LinkedIn</a></p>
-        <p class="copy caps">&copy; {{ 'now' | date: '%Y' }} Zichuan Xu</p>
+        <p class="links">
+          <a href="mailto:zichuanxu28@gmail.com">Email</a><i aria-hidden="true">/</i><a href="https://github.com/zichuanxu" target="_blank" rel="me noopener">GitHub</a><i aria-hidden="true">/</i><a href="https://www.linkedin.com/in/zichuanxu/" target="_blank" rel="me noopener">LinkedIn</a>
+        </p>
+        <p class="copy">&copy; {{ 'now' | date: '%Y' }} Zichuan Xu{% if site.posts.size > 0 %} &middot; <a href="/feed.xml">RSS</a>{% endif %}</p>
       </div>
       <figure class="foot-fig" aria-hidden="true">
-        {%- if include.n %}
-        <span class="idx">[ {{ include.n }}<sup>*</sup> ]</span>
-        {%- endif %}
         {% include site-2026/crescent.html %}
       </figure>
     </div>
   </div>
 </footer>
-{% include site-2026/scripts.html gsap=include.gsap %}
+
+<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="18 15 12 9 6 15" />
+  </svg>
+</button>
+
+{% include site-2026/scripts.html %}

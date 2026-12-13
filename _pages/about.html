@@ -67,85 +67,65 @@ sitemap: true
 {% include site-2026/bar.html nav=true %}
 
 <main id="main">
-  <!-- ================================ intro =============================== -->
-  <div class="wrap" id="top">
-    <section class="hero g12" aria-label="Introduction">
-      <svg class="flow" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true">
-        <path class="draw" pathLength="1" d="M650 310C598 362 580 430 596 494" />
-        <path class="dash fade" d="M600 510C618 574 668 622 738 650" />
-        <path class="draw" pathLength="1" d="M770 716C870 752 1010 742 1100 790C1160 822 1180 856 1160 894" />
-        <path class="dash fade" d="M-34 500C-58 590 -44 700 14 770" />
-        <path class="fade" d="M1140 640h24M1152 628v24M648 800h22M659 789v22M70 250h18" />
-        <circle class="k fade" cx="596" cy="494" r="3.2" /><circle class="k fade" cx="1160" cy="894" r="3.2" />
-        <circle class="b fade" cx="770" cy="716" r="3.2" /><circle class="b fade" cx="14" cy="770" r="3" />
-      </svg>
-
-      <h1 class="h-name rv" aria-label="Zichuan Xu">
-        <span class="br l" aria-hidden="true">[</span>
-        <span class="word" aria-hidden="true">Zichuan Xu</span>
-        <span class="dashmark" aria-hidden="true"></span>
-        <span class="br r" aria-hidden="true">]</span>
-      </h1>
-
-      <div class="h-role rv" style="--d:.1s">
-        <p class="caps">AI agent engineer intern, Initial. S, Tokyo</p>
-        <p class="caps">Master&rsquo;s student, The University of Osaka</p>
-      </div>
-
-      <p class="h-note rv" style="--d:.25s">Building <em>agents</em> that hold up outside the demo.<small></small></p>
-
-      <figure class="h-fig rv" style="--d:.3s" aria-hidden="true">
-        <span class="idx">[ 00<sup>*</sup> ]</span>
-        <div class="frame">
-          <div class="plate-box">
-            <svg class="plate" viewBox="0 0 440 440">
-              <!-- limb: minor and major ticks -->
-              <g transform="rotate(-90 220 220)">
-                <circle class="tick" cx="220" cy="220" r="201" stroke-width="5" stroke-dasharray="1 6.017" />
-                <circle class="tick" cx="220" cy="220" r="198.5" stroke-width="10" stroke-dasharray="1.4 102.53" />
-              </g>
-              <circle class="ln" cx="220" cy="220" r="193" />
-              <circle class="ln faint" cx="220" cy="220" r="189" />
-              <path class="ln faint dash" d="M220 6v428M6 220h428" />
-              <circle class="ln faint" cx="220" cy="220" r="170" />
-              <circle class="ln dash" cx="220" cy="220" r="146" />
-              <ellipse class="ln" cx="220" cy="220" rx="184" ry="54" transform="rotate(-24 220 220)" />
-              <!-- corners -->
-              <path class="ln" d="M30 22v16M22 30h16M410 402v16M402 410h16" />
-              <circle class="ln" cx="408" cy="32" r="5" /><circle class="k" cx="408" cy="32" r="1.6" />
-              <circle class="b" cx="34" cy="406" r="3" /><circle class="k" cx="58" cy="412" r="1.4" /><circle class="k" cx="388" cy="52" r="1.2" />
-            </svg>
-            <canvas class="art" data-art="globe"></canvas>
-            <svg class="plate" viewBox="0 0 440 440">
-              <circle class="ln ink" cx="220" cy="220" r="110" />
-              <!-- the near half of the ring passes in front of the globe -->
-              <path class="ln ink" d="M51.9 294.8A184 54 -24 0 0 388.1 145.2" />
-              <circle class="oc" cx="300" cy="226.5" r="3.6" />
-              <circle class="p" cx="388.1" cy="145.2" r="4" /><circle class="ln ink" cx="388.1" cy="145.2" r="4" />
-              <circle class="k" cx="51.9" cy="294.8" r="2.4" />
-              <!-- travellers, each with a short wake -->
-              <g class="orb o1"><circle class="tail bl" cx="220" cy="220" r="146" stroke-dasharray="73 999" /><circle class="b halo" cx="348.13" cy="289.99" r="9" opacity=".25" /><circle class="b" cx="348.13" cy="289.99" r="4.6" /></g>
-              <g class="orb o3"><circle class="tail" cx="220" cy="220" r="170" stroke-dasharray="85 1999" /><circle class="k" cx="369.19" cy="301.5" r="3.6" /></g>
-            </svg>
-          </div>
-          <i style="left:18%;top:-3px"></i><i style="right:-3px;bottom:22%"></i>
+  <!-- ================================ profile ============================= -->
+  <div class="wrap">
+    <section class="profile" id="top" aria-labelledby="profile-name">
+      <aside class="profile-aside">
+        <div class="portrait-frame">
+          <img src="/images/profile.jpg" alt="Portrait of Zichuan Xu" width="384" height="384" decoding="async" />
+          <nav class="portrait-dock" aria-label="Contact and profiles">
+            <a href="mailto:zichuanxu28@gmail.com" data-copy-email="zichuanxu28@gmail.com" data-hint="Copy email" aria-label="Copy email address">
+              <svg class="icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </a>
+            <a href="https://github.com/zichuanxu" target="_blank" rel="me noopener" data-hint="GitHub" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/zichuanxu/" target="_blank" rel="me noopener" data-hint="LinkedIn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+              </svg>
+            </a>
+          </nav>
         </div>
-      </figure>
 
-      <div class="h-side rv" style="--d:.15s">
-        <p class="caps">Contact</p>
-        <ul class="pills">
-          <li><a class="pill on" href="mailto:zichuanxu28@gmail.com">Email</a></li>
-          <li><a class="pill" href="https://github.com/zichuanxu" target="_blank" rel="me noopener">GitHub</a></li>
-          <li><a class="pill" href="https://www.linkedin.com/in/zichuanxu/" target="_blank" rel="me noopener">LinkedIn</a></li>
-        </ul>
-      </div>
+        <div class="profile-meta">
+          <div class="email-row">
+            <a class="email-address" href="mailto:zichuanxu28@gmail.com">zichuanxu28@gmail.com</a>
+            <button class="copy-icon-btn" type="button" data-copy-email="zichuanxu28@gmail.com" aria-label="Copy email address" title="Copy email">
+              <svg class="icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </button>
+          </div>
+          <p class="profile-location">Tokyo &middot; Osaka</p>
+        </div>
+      </aside>
 
-      <div class="h-bio txt rv" style="--d:.35s">
-        <span class="side" aria-hidden="true">about</span>
-        <div>
+      <div class="biography">
+        <h1 class="hero-name" id="profile-name">Zichuan Xu<span class="dot" aria-hidden="true"></span></h1>
+
+        <div class="hero-roles">
+          <p>AI agent engineer intern, Initial. S, Tokyo</p>
+          <p>Master&rsquo;s student, The University of Osaka</p>
+        </div>
+
+        <p class="hero-tagline">Building <em>agents</em> that hold up outside the demo.</p>
+
+        <div class="hero-bio txt">
           <p>I build AI agents at <a href="https://initial-s.com/" target="_blank" rel="noopener">Initial. S</a> in Tokyo, from the agent harness to the interface and the cloud services behind it.</p>
-          <p>I&rsquo;m also a Master&rsquo;s student at <a href="https://www.osaka-u.ac.jp/ja" target="_blank" rel="noopener">The University of Osaka</a>, advised by <a href="https://sites.google.com/site/chuanxiao1983/" target="_blank" rel="noopener">Prof. Chuan Xiao</a>, working on LLM agents and benchmarks. I work in Chinese, English, and Japanese, and day to day alongside <a href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener">Claude Code</a> and <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a>.</p>
+          <p>I&rsquo;m also a Master&rsquo;s student at <a href="https://www.osaka-u.ac.jp/ja" target="_blank" rel="noopener">The University of Osaka</a>, advised by <a href="https://sites.google.com/site/chuanxiao1983/" target="_blank" rel="noopener">Prof. Chuan Xiao</a>, working on LLM agents and benchmarks. I work in Chinese, English, and Japanese, and day to day alongside <a class="inline-tool" href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener"><img src="/images/tech/claude.svg" alt="" width="14" height="14" />Claude Code</a> and <a class="inline-tool" href="https://openai.com/codex/" target="_blank" rel="noopener"><img class="icon-codex" src="/images/tech/openai.svg" alt="" width="14" height="14" />Codex</a>.</p>
         </div>
       </div>
     </section>
@@ -155,18 +135,17 @@ sitemap: true
   <section class="sec" id="news" aria-labelledby="news-title">
     <div class="wrap">
       <header class="sec-head rv">
-        <span class="idx" aria-hidden="true">[ 01<sup>*</sup> ]</span>
         <h2 id="news-title">News</h2>
-        <span class="rule"></span><span class="count caps">Latest 03</span>
+        <span class="rule" aria-hidden="true"></span>
+        {%- if site.data.news.size > 3 %}
+        <a class="sec-action" href="/news/">All news <span aria-hidden="true">↗</span></a>
+        {%- endif %}
       </header>
       <ul class="rows txt">
         {%- for item in site.data.news limit: 3 %}
         {% include site-2026/news-row.html item=item %}
         {%- endfor %}
       </ul>
-      {%- if site.data.news.size > 3 %}
-      <p class="more"><a class="pill sm" href="/news/">All news</a></p>
-      {%- endif %}
     </div>
   </section>
 
@@ -174,24 +153,44 @@ sitemap: true
   <section class="sec" id="publications" aria-labelledby="publications-title">
     <div class="wrap">
       <header class="sec-head rv">
-        <span class="idx" aria-hidden="true">[ 02<sup>*</sup> ]</span>
         <h2 id="publications-title">Publications</h2>
-        <span class="rule"></span><span class="count caps">02 papers</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="sec-meta">2 papers</span>
       </header>
       <ol class="pubs">
-        <li class="pub g12 rv" id="memshift">
-          <a class="pub-fig frame" href="/images/pubs/memshift.webp" target="_blank" rel="noopener" aria-label="Figure 1 of MemShift, full size"><img src="/images/pubs/memshift.webp" width="1400" height="486" alt="" loading="lazy" decoding="async" /><i style="left:-3px;top:30%"></i></a>
-          <div class="col">
-            <p class="pub-meta caps"><span class="venue">arXiv</span><span>Nov 2026</span></p>
+        <li class="pub spot-row rv" id="memshift">
+          <button class="zoom-figure" type="button" data-full="/images/pubs/memshift.webp" data-title="MemShift: Separating Detection from Repair in LLM-Derived Personal Memory" aria-label="Enlarge overview figure for MemShift">
+            <img src="/images/pubs/memshift.webp" width="1400" height="486" alt="" loading="lazy" decoding="async" />
+            <span class="zoom-cue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+              </svg>
+            </span>
+          </button>
+          <div class="pub-body">
+            <p class="pub-meta"><span class="pub-venue">arXiv</span><span aria-hidden="true">&middot;</span><time datetime="2026-11">Nov 2026</time></p>
             <h3 class="pub-title"><a class="grow" href="https://arxiv.org/abs/2611.02338" target="_blank" rel="noopener">MemShift: Separating Detection from Repair in LLM-Derived Personal Memory</a><span class="ar" aria-hidden="true">↗</span></h3>
             <p class="pub-authors"><b class="me">Zichuan Xu</b>, Haochen Zhang, Yuyang Dong, Makoto Onizuka, Chuan Xiao</p>
             <div class="pub-links">
-              <a class="pill sm" href="https://arxiv.org/pdf/2611.02338" target="_blank" rel="noopener">PDF</a>
-              <a class="pill sm" href="https://github.com/zichuanxu/memshift" target="_blank" rel="noopener">Code</a>
-              <button class="pill sm" type="button" aria-expanded="false" aria-controls="bib-memshift">BibTeX</button>
+              <a class="pill has-icon" href="https://arxiv.org/pdf/2611.02338" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>PDF</span>
+              </a>
+              <a class="pill has-icon" href="https://github.com/zichuanxu/memshift" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>Code</span>
+              </a>
+              <button class="pill has-icon" type="button" aria-expanded="false" aria-controls="bib-memshift">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1Z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1Z"/></svg>
+                <span>BibTeX</span>
+              </button>
             </div>
             <div class="pub-panel" id="bib-memshift">
-              <button class="pill sm" type="button" data-copy-from="bibtex-memshift">Copy</button>
+              <button class="pill has-icon" type="button" data-copy-from="bibtex-memshift">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="btn-label">Copy</span>
+              </button>
 <pre id="bibtex-memshift">@article{xu2026memshift,
   title   = {MemShift: Separating Detection from Repair in LLM-Derived Personal Memory},
   author  = {Xu, Zichuan and Zhang, Haochen and Dong, Yuyang and Onizuka, Makoto and Xiao, Chuan},
@@ -201,19 +200,40 @@ sitemap: true
             </div>
           </div>
         </li>
-        <li class="pub g12 rv" id="toolbottleneckbench">
-          <a class="pub-fig frame" href="/images/pubs/toolbottleneckbench.webp" target="_blank" rel="noopener" aria-label="Figure 1 of ToolBottleneckBench, full size"><img src="/images/pubs/toolbottleneckbench.webp" width="1400" height="461" alt="" loading="lazy" decoding="async" /><i style="right:24%;bottom:-3px"></i></a>
-          <div class="col">
-            <p class="pub-meta caps"><span class="venue">arXiv</span><span>Oct 2026</span></p>
+
+        <li class="pub spot-row rv" id="toolbottleneckbench">
+          <button class="zoom-figure" type="button" data-full="/images/pubs/toolbottleneckbench.webp" data-title="ToolBottleneckBench: Measuring Tool-Agent Performance under Controlled Pressures and Fixed Harness Budgets" aria-label="Enlarge overview figure for ToolBottleneckBench">
+            <img src="/images/pubs/toolbottleneckbench.webp" width="1400" height="461" alt="" loading="lazy" decoding="async" />
+            <span class="zoom-cue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+              </svg>
+            </span>
+          </button>
+          <div class="pub-body">
+            <p class="pub-meta"><span class="pub-venue">arXiv</span><span aria-hidden="true">&middot;</span><time datetime="2026-10">Oct 2026</time></p>
             <h3 class="pub-title"><a class="grow" href="https://arxiv.org/abs/2610.21098" target="_blank" rel="noopener">ToolBottleneckBench: Measuring Tool-Agent Performance under Controlled Pressures and Fixed Harness Budgets</a><span class="ar" aria-hidden="true">↗</span></h3>
             <p class="pub-authors"><b class="me">Zichuan Xu</b>, Yuyang Dong, Makoto Onizuka, Chuan Xiao</p>
             <div class="pub-links">
-              <a class="pill sm" href="https://arxiv.org/pdf/2610.21098" target="_blank" rel="noopener">PDF</a>
-              <a class="pill sm" href="https://github.com/zichuanxu/tool-bottleneck-bench" target="_blank" rel="noopener">Code</a>
-              <button class="pill sm" type="button" aria-expanded="false" aria-controls="bib-toolbottleneckbench">BibTeX</button>
+              <a class="pill has-icon" href="https://arxiv.org/pdf/2610.21098" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                <span>PDF</span>
+              </a>
+              <a class="pill has-icon" href="https://github.com/zichuanxu/tool-bottleneck-bench" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>Code</span>
+              </a>
+              <button class="pill has-icon" type="button" aria-expanded="false" aria-controls="bib-toolbottleneckbench">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1Z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1Z"/></svg>
+                <span>BibTeX</span>
+              </button>
             </div>
             <div class="pub-panel" id="bib-toolbottleneckbench">
-              <button class="pill sm" type="button" data-copy-from="bibtex-toolbottleneckbench">Copy</button>
+              <button class="pill has-icon" type="button" data-copy-from="bibtex-toolbottleneckbench">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span class="btn-label">Copy</span>
+              </button>
 <pre id="bibtex-toolbottleneckbench">@article{xu2026toolbottleneckbench,
   title   = {ToolBottleneckBench: Measuring Tool-Agent Performance under Controlled Pressures and Fixed Harness Budgets},
   author  = {Xu, Zichuan and Dong, Yuyang and Onizuka, Makoto and Xiao, Chuan},
@@ -227,25 +247,24 @@ sitemap: true
     </div>
   </section>
 
-  <!-- a strip of contour lines; decoration only -->
-  <div class="wrap" aria-hidden="true">
-    <div class="band rv"><canvas class="art" data-art="contours"></canvas><i style="left:22%;top:38%"></i><i class="k" style="left:71%;top:62%"></i></div>
-  </div>
-
   <!-- ============================== experience ============================ -->
   <section class="sec" id="experience" aria-labelledby="experience-title">
     <div class="wrap">
       <header class="sec-head rv">
-        <span class="idx" aria-hidden="true">[ 03<sup>*</sup> ]</span>
         <h2 id="experience-title">Experience</h2>
-        <span class="rule"></span><span class="count caps">05 · 2022 → now</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="sec-meta">2022 &rarr; now</span>
       </header>
 
-      <article class="item now g12 rv" id="initial-s">
-        <p class="lead caps">Apr 2026 → now<small>Tokyo</small></p>
-        <span class="rail"></span>
-        <div class="col txt">
-          <h3 class="item-title"><a class="grow" href="https://initial-s.com/" target="_blank" rel="noopener">Initial. S Co. Ltd.</a><span class="now-flag">Now</span></h3>
+      <article class="item now spot-row rv" id="initial-s">
+        <div class="logo-plate">
+          <img src="/images/initial-s.png" alt="Initial. S" loading="lazy" decoding="async" />
+        </div>
+        <div class="item-body txt">
+          <div class="item-head">
+            <h3 class="item-title"><a class="grow" href="https://initial-s.com/" target="_blank" rel="noopener">Initial. S Co. Ltd.</a><span class="ar hover-ar" aria-hidden="true">↗</span></h3>
+            <span class="item-meta">Apr 2026 &rarr; now &middot; Tokyo</span>
+          </div>
           <p class="item-role">AI Agent Development Engineer Intern</p>
           <p class="item-desc">Building <b>agent products for everyday work</b>: a desktop workspace for business workflows and a personal assistant for knowledge, files, and daily tools.</p>
           <ul class="item-list">
@@ -256,11 +275,15 @@ sitemap: true
         </div>
       </article>
 
-      <article class="item g12 rv" id="rakuten">
-        <p class="lead caps">Sep → Oct 2025<small>Tokyo</small></p>
-        <span class="rail"></span>
-        <div class="col txt">
-          <h3 class="item-title"><a class="grow" href="https://global.rakuten.com/corp/" target="_blank" rel="noopener">Rakuten</a></h3>
+      <article class="item spot-row rv" id="rakuten">
+        <div class="logo-plate">
+          <img src="/images/rakuten-logo.png" alt="Rakuten" loading="lazy" decoding="async" />
+        </div>
+        <div class="item-body txt">
+          <div class="item-head">
+            <h3 class="item-title"><a class="grow" href="https://global.rakuten.com/corp/" target="_blank" rel="noopener">Rakuten</a><span class="ar hover-ar" aria-hidden="true">↗</span></h3>
+            <span class="item-meta">Sep &rarr; Oct 2025 &middot; Tokyo</span>
+          </div>
           <p class="item-role">Application Engineer Intern</p>
           <p class="item-desc">Turned two manual, ticket-driven internal workflows into real-time self-service platforms.</p>
           <ul class="item-list">
@@ -271,11 +294,15 @@ sitemap: true
         </div>
       </article>
 
-      <article class="item g12 rv" id="dameng">
-        <p class="lead caps">Jul 2023 → Feb 2025<small>Shanghai</small></p>
-        <span class="rail"></span>
-        <div class="col txt">
-          <h3 class="item-title"><a class="grow" href="https://www.dameng.com/" target="_blank" rel="noopener">Wuhan Dameng Data Co. Ltd.</a></h3>
+      <article class="item spot-row rv" id="dameng">
+        <div class="logo-plate">
+          <img src="/images/dameng-logo.png" alt="Wuhan Dameng Data" loading="lazy" decoding="async" />
+        </div>
+        <div class="item-body txt">
+          <div class="item-head">
+            <h3 class="item-title"><a class="grow" href="https://www.dameng.com/" target="_blank" rel="noopener">Wuhan Dameng Data Co. Ltd.</a><span class="ar hover-ar" aria-hidden="true">↗</span></h3>
+            <span class="item-meta">Jul 2023 &rarr; Feb 2025 &middot; Shanghai</span>
+          </div>
           <p class="item-role">Development Engineer</p>
           <p class="item-desc">Rendering and tooling for a next-generation database management client.</p>
           <ul class="item-list">
@@ -286,11 +313,15 @@ sitemap: true
         </div>
       </article>
 
-      <article class="item g12 rv" id="nsfocus">
-        <p class="lead caps">Feb → Apr 2023<small>Wuhan</small></p>
-        <span class="rail"></span>
-        <div class="col txt">
-          <h3 class="item-title"><a class="grow" href="https://www.nsfocus.com.cn/" target="_blank" rel="noopener">NSFOCUS</a></h3>
+      <article class="item spot-row rv" id="nsfocus">
+        <div class="logo-plate">
+          <img src="/images/NSFOCUS.png" alt="NSFOCUS" loading="lazy" decoding="async" />
+        </div>
+        <div class="item-body txt">
+          <div class="item-head">
+            <h3 class="item-title"><a class="grow" href="https://www.nsfocus.com.cn/" target="_blank" rel="noopener">NSFOCUS</a><span class="ar hover-ar" aria-hidden="true">↗</span></h3>
+            <span class="item-meta">Feb &rarr; Apr 2023 &middot; Wuhan</span>
+          </div>
           <p class="item-role">Research and Development Engineer</p>
           <ul class="item-list">
             <li>Built a Scrapy crawler for fraudulent-app intelligence and the Django backend of a network probing system.</li>
@@ -299,12 +330,16 @@ sitemap: true
         </div>
       </article>
 
-      <article class="item g12 rv" id="virginia-tech">
-        <p class="lead caps">Apr → Sep 2022<small>Blacksburg, VA</small></p>
-        <span class="rail"></span>
-        <div class="col txt">
-          <h3 class="item-title"><a class="grow" href="https://www.vt.edu/" target="_blank" rel="noopener">Virginia Tech</a></h3>
-          <p class="item-role">Undergraduate Research Assistant · advised by <a href="https://people.cs.vt.edu/penggao/" target="_blank" rel="noopener">Prof. Peng Gao</a></p>
+      <article class="item spot-row rv" id="virginia-tech">
+        <div class="logo-plate">
+          <img src="/images/vt-logo.svg" alt="Virginia Tech" loading="lazy" decoding="async" />
+        </div>
+        <div class="item-body txt">
+          <div class="item-head">
+            <h3 class="item-title"><a class="grow" href="https://www.vt.edu/" target="_blank" rel="noopener">Virginia Tech</a><span class="ar hover-ar" aria-hidden="true">↗</span></h3>
+            <span class="item-meta">Apr &rarr; Sep 2022 &middot; Blacksburg, VA</span>
+          </div>
+          <p class="item-role">Undergraduate Research Assistant &middot; advised by <a href="https://people.cs.vt.edu/penggao/" target="_blank" rel="noopener">Prof. Peng Gao</a></p>
           <p class="item-desc">A graph learning framework for system provenance-based security analysis.</p>
           <ul class="item-list">
             <li>Designed a PyTorch graph representation learning framework over large, sparse system audit logs.</li>
@@ -319,36 +354,48 @@ sitemap: true
   <section class="sec" id="education" aria-labelledby="education-title">
     <div class="wrap">
       <header class="sec-head rv">
-        <span class="idx" aria-hidden="true">[ 04<sup>*</sup> ]</span>
         <h2 id="education-title">Education</h2>
-        <span class="rule"></span><span class="count caps">03 · 2019 → 2027</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="sec-meta">2019 &rarr; 2027</span>
       </header>
 
-      <article class="item now g12 rv" id="osaka">
-        <p class="lead caps">Apr 2025 → Mar 2027<small>Osaka</small></p>
-        <span class="rail"></span>
-        <div class="col txt">
-          <h3 class="item-title"><a class="grow" href="https://www.osaka-u.ac.jp/ja" target="_blank" rel="noopener">The University of Osaka</a></h3>
+      <article class="item now spot-row rv" id="osaka">
+        <div class="logo-plate">
+          <img src="/images/osaka-university-logo.png" alt="The University of Osaka" loading="lazy" decoding="async" />
+        </div>
+        <div class="item-body txt">
+          <div class="item-head">
+            <h3 class="item-title"><a class="grow" href="https://www.osaka-u.ac.jp/ja" target="_blank" rel="noopener">The University of Osaka</a><span class="ar hover-ar" aria-hidden="true">↗</span></h3>
+            <span class="item-meta">Apr 2025 &rarr; Mar 2027 &middot; Osaka</span>
+          </div>
           <p class="item-role">Master of Information Science and Technology</p>
           <p class="item-desc">Graduate School of Information Science and Technology. Advised by <a href="https://sites.google.com/site/chuanxiao1983/" target="_blank" rel="noopener">Prof. Chuan Xiao</a>. Researching LLMs, agents, and benchmarking.</p>
         </div>
       </article>
 
-      <article class="item now g12 rv" id="worldquant">
-        <p class="lead caps">Apr 2025 → Mar 2027<small>Online</small></p>
-        <span class="rail"></span>
-        <div class="col txt">
-          <h3 class="item-title"><a class="grow" href="https://www.wqu.edu/" target="_blank" rel="noopener">WorldQuant University</a></h3>
+      <article class="item now spot-row rv" id="worldquant">
+        <div class="logo-plate">
+          <img src="/images/wqu.svg" alt="WorldQuant University" loading="lazy" decoding="async" />
+        </div>
+        <div class="item-body txt">
+          <div class="item-head">
+            <h3 class="item-title"><a class="grow" href="https://www.wqu.edu/" target="_blank" rel="noopener">WorldQuant University</a><span class="ar hover-ar" aria-hidden="true">↗</span></h3>
+            <span class="item-meta">Apr 2025 &rarr; Mar 2027 &middot; Online</span>
+          </div>
           <p class="item-role">MSc, Financial Engineering</p>
           <p class="item-desc">Coursework in quantitative methods, derivatives, and financial data analysis.</p>
         </div>
       </article>
 
-      <article class="item g12 rv" id="hust">
-        <p class="lead caps">Sep 2019 → Jun 2023<small>Wuhan</small></p>
-        <span class="rail"></span>
-        <div class="col txt">
-          <h3 class="item-title"><a class="grow" href="https://www.hust.edu.cn/" target="_blank" rel="noopener">Huazhong University of Science and Technology</a></h3>
+      <article class="item spot-row rv" id="hust">
+        <div class="logo-plate">
+          <img src="/images/hust-logo.png" alt="Huazhong University of Science and Technology" loading="lazy" decoding="async" />
+        </div>
+        <div class="item-body txt">
+          <div class="item-head">
+            <h3 class="item-title"><a class="grow" href="https://www.hust.edu.cn/" target="_blank" rel="noopener">Huazhong University of Science and Technology</a><span class="ar hover-ar" aria-hidden="true">↗</span></h3>
+            <span class="item-meta">Sep 2019 &rarr; Jun 2023 &middot; Wuhan</span>
+          </div>
           <p class="item-role">BEng, Cyberspace Security</p>
           <p class="item-desc">School of Cyber Science and Engineering. Coursework archived in <a href="https://github.com/zichuanxu/HUST-CSE-Experiments" target="_blank" rel="noopener">HUST-CSE-Experiments</a>.</p>
         </div>
@@ -360,38 +407,38 @@ sitemap: true
   <section class="sec" id="honors" aria-labelledby="honors-title">
     <div class="wrap">
       <header class="sec-head rv">
-        <span class="idx" aria-hidden="true">[ 05<sup>*</sup> ]</span>
         <h2 id="honors-title">Honors</h2>
-        <span class="rule"></span><span class="count caps">12 · 2020 → 2025</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="sec-meta">2020 &rarr; 2025</span>
       </header>
 
-      <div class="hon-group g12 rv">
-        <h3 class="lead caps">Certificates</h3>
+      <div class="hon-group rv">
+        <h3 class="hon-label">Certificates</h3>
         <ul class="hon txt">
-          <li><p><b>JLPT N1</b><span>Japanese, CEFR B2</span></p><time class="caps" datetime="2025-12">Dec 2025</time></li>
-          <li><p><b><a href="https://www.credly.com/badges/82e5200b-56e4-4d95-bd61-cbb9deec85e9" target="_blank" rel="noopener">Foundations of Financial Engineering</a></b><span>WorldQuant University</span></p><time class="caps" datetime="2025-07">Jul 2025</time></li>
-          <li><p><b>TOEIC 920</b><span>English</span></p><time class="caps" datetime="2024-09">Sep 2024</time></li>
-          <li><p><b>IELTS 7.5</b><span>English, CEFR C1</span></p><time class="caps" datetime="2024-07">Jul 2024</time></li>
-          <li><p><b>CCF Certified Software Professional (CSP), score 235</b><span>Top 5.83% of the session, top 10.79% overall</span></p><time class="caps" datetime="2021-12">Dec 2021</time></li>
+          <li class="spot-row"><p><b>JLPT N1</b><span>Japanese, CEFR B2</span></p><time datetime="2025-12">Dec 2025</time></li>
+          <li class="spot-row"><p><b><a href="https://www.credly.com/badges/82e5200b-56e4-4d95-bd61-cbb9deec85e9" target="_blank" rel="noopener">Foundations of Financial Engineering</a><span class="ar hover-ar" aria-hidden="true">↗</span></b><span>WorldQuant University</span></p><time datetime="2025-07">Jul 2025</time></li>
+          <li class="spot-row"><p><b>TOEIC 920</b><span>English</span></p><time datetime="2024-09">Sep 2024</time></li>
+          <li class="spot-row"><p><b>IELTS 7.5</b><span>English, CEFR C1</span></p><time datetime="2024-07">Jul 2024</time></li>
+          <li class="spot-row"><p><b>CCF Certified Software Professional (CSP), score 235</b><span>Top 5.83% of the session, top 10.79% overall</span></p><time datetime="2021-12">Dec 2021</time></li>
         </ul>
       </div>
 
-      <div class="hon-group g12 rv">
-        <h3 class="lead caps">Patents</h3>
+      <div class="hon-group rv">
+        <h3 class="hon-label">Patents</h3>
         <ul class="hon txt">
-          <li><p><b>Method for building an installer, installation method, apparatus, device and storage medium</b><span>CN117762435A, published application · Dameng</span></p><time class="caps" datetime="2024-03">Mar 2024</time></li>
+          <li class="spot-row"><p><b>Method for building an installer, installation method, apparatus, device and storage medium</b><span>CN117762435A, published application &middot; Dameng</span></p><time datetime="2024-03">Mar 2024</time></li>
         </ul>
       </div>
 
-      <div class="hon-group g12 rv">
-        <h3 class="lead caps">Awards</h3>
+      <div class="hon-group rv">
+        <h3 class="hon-label">Awards</h3>
         <ul class="hon txt">
-          <li><p><b>Scholarship for Extracurricular Activities and Sports</b><span>HUST</span></p><time class="caps" datetime="2022-09">Sep 2022</time></li>
-          <li><p><b>Second Prize, Java Software Development (University Group A)</b><span>13th Blue Bridge Cup, Hubei Province</span></p><time class="caps" datetime="2022-04">Apr 2022</time></li>
-          <li><p><b>Mingde Scholarship for Academic Excellence</b><span>HUST</span></p><time class="caps" datetime="2021-09">Sep 2021</time></li>
-          <li><p><b>Mingde Scholarship for Social Service</b><span>HUST</span></p><time class="caps" datetime="2021-09">Sep 2021</time></li>
-          <li><p><b>Scholarship for Academic Excellence</b><span>HUST</span></p><time class="caps" datetime="2020-09">Sep 2020</time></li>
-          <li><p><b>Scholarship for Self-improvement</b><span>HUST</span></p><time class="caps" datetime="2020-09">Sep 2020</time></li>
+          <li class="spot-row"><p><b>Scholarship for Extracurricular Activities and Sports</b><span>HUST</span></p><time datetime="2022-09">Sep 2022</time></li>
+          <li class="spot-row"><p><b>Second Prize, Java Software Development (University Group A)</b><span>13th Blue Bridge Cup, Hubei Province</span></p><time datetime="2022-04">Apr 2022</time></li>
+          <li class="spot-row"><p><b>Mingde Scholarship for Academic Excellence</b><span>HUST</span></p><time datetime="2021-09">Sep 2021</time></li>
+          <li class="spot-row"><p><b>Mingde Scholarship for Social Service</b><span>HUST</span></p><time datetime="2021-09">Sep 2021</time></li>
+          <li class="spot-row"><p><b>Scholarship for Academic Excellence</b><span>HUST</span></p><time datetime="2020-09">Sep 2020</time></li>
+          <li class="spot-row"><p><b>Scholarship for Self-improvement</b><span>HUST</span></p><time datetime="2020-09">Sep 2020</time></li>
         </ul>
       </div>
     </div>
@@ -402,96 +449,34 @@ sitemap: true
   <section class="sec" id="blog" aria-labelledby="blog-title">
     <div class="wrap">
       <header class="sec-head rv">
-        <span class="idx" aria-hidden="true">[ 06<sup>*</sup> ]</span>
         <h2 id="blog-title">Blog</h2>
-        <span class="rule"></span><span class="count caps">{{ site.posts.size | prepend: '0' | slice: -2, 2 }} {% if site.posts.size == 1 %}post{% else %}posts{% endif %}</span>
+        <span class="rule" aria-hidden="true"></span>
+        <a class="sec-action" href="/blog/">All posts <span aria-hidden="true">↗</span></a>
       </header>
       <ol class="rows">
         {%- for post in site.posts limit: 5 %}
         {% include site-2026/post-row.html post=post format="%b %-d, %Y" %}
         {%- endfor %}
       </ol>
-      <p class="more"><a class="pill sm" href="/blog/">All posts</a></p>
     </div>
   </section>
   {%- endif %}
-
 </main>
 
-{% include site-2026/foot.html n="07" gsap=true %}
+<dialog id="figure-view" aria-labelledby="lightbox-title">
+  <div class="lightbox-bar">
+    <span class="lightbox-title" id="lightbox-title"></span>
+    <div class="lightbox-actions">
+      <a class="lightbox-raw" href="#" target="_blank" rel="noopener">Open original ↗</a>
+      <button class="lightbox-close" type="button" aria-label="Close figure" autofocus>&times;</button>
+    </div>
+  </div>
+  <div class="lightbox-stage">
+    <img class="lightbox-img" alt="" />
+  </div>
+</dialog>
 
-<script>
-  (() => {
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* In-page links scroll without writing a #fragment into the address, so it stays
-       zichuanxu.me/. A visit that arrives with a fragment (including the ids of the
-       old designs) is scrolled to its target and the address cleaned. Without the
-       script the links are ordinary anchors. */
-    const legacy = { 'stop-initial-s': 'initial-s', 'stop-rakuten': 'rakuten', 'stop-dameng': 'dameng', 'stop-nsfocus': 'nsfocus', 'stop-vt': 'virginia-tech', 'edu-osaka': 'osaka', 'edu-wqu': 'worldquant', 'edu-hust': 'hust', 'pub-toolbottleneckbench': 'toolbottleneckbench' };
-    const target = (hash) => {
-      let id = hash.replace(/^#/, '');
-      try { id = decodeURIComponent(id); } catch (_) { return null; } // e.g. "#%" would abort the whole script
-      return id ? document.getElementById(legacy[id] || id) : null;
-    };
-    const clean = () => { if (location.hash) history.replaceState(history.state, '', location.pathname + location.search); };
-    const go = (el, smooth) => {
-      el.scrollIntoView({ behavior: smooth && !still ? 'smooth' : 'instant', block: 'start' });
-      if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute('tabindex', '-1');
-      el.focus({ preventScroll: true });
-    };
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href^="#"]');
-      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const el = target(a.getAttribute('href'));
-      if (!el) return;
-      e.preventDefault();
-      go(el, true);
-      clean();
-    });
-    const arrive = (later) => {
-      if (!location.hash) return;
-      const el = target(location.hash);
-      if (el) (later ? requestAnimationFrame : (f) => f())(() => go(el, !later));
-      clean();
-    };
-    arrive(true); // on load, after the first layout
-    window.addEventListener('hashchange', () => arrive(false));
-
-    /* Scrollspy: the nav link of the section in view is underlined. */
-    const links = [...document.querySelectorAll('[data-spy]')];
-    const targets = links.map((a) => document.getElementById(a.dataset.spy));
-    const spy = () => {
-      const line = window.innerHeight * 0.35;
-      let active = null;
-      targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= line) active = i; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = targets.length - 1;
-      links.forEach((a, i) => a.setAttribute('aria-current', String(i === active)));
-    };
-    window.addEventListener('scroll', spy, { passive: true });
-    window.addEventListener('resize', spy, { passive: true });
-    spy();
-
-    /* Publications: BibTeX opens in place (both are shown without the
-       script); the BibTeX panel can be copied. */
-    document.querySelectorAll('.pill[aria-controls]').forEach((btn) => {
-      const panel = document.getElementById(btn.getAttribute('aria-controls'));
-      btn.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', String(open));
-        panel.classList.toggle('open', open);
-      });
-    });
-    document.querySelectorAll('[data-copy-from]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const done = (label) => { btn.textContent = label; setTimeout(() => { btn.textContent = 'Copy'; }, 1800); };
-        const textToCopy = document.getElementById(btn.dataset.copyFrom).textContent;
-        if (navigator.clipboard) navigator.clipboard.writeText(textToCopy).then(() => done('Copied'), () => done('Press ⌘C'));
-        else done('Press ⌘C');
-      });
-    });
-  })();
-</script>
+{% include site-2026/foot.html %}
 </body>
 
 </html>

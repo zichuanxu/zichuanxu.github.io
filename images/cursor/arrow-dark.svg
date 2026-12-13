@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26">
+  <title>Pointer dart (dark)</title>
+  <path d="M2.5 2.5 L23 10.5 L14.5 14 L15 20.5 L11.5 17.8 L8.5 23.5 Z" fill="#F2F2EF" stroke="#111214" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M2.5 2.5 L23 10.5 L14.5 14 L15 20.5 L11.5 17.8 L8.5 23.5 Z" fill="#F2F2EF" stroke="#F2F2EF" stroke-width="0.6" stroke-linejoin="round"/>
+  <path d="M5.5 6 L14.5 14 L15 20.5 L11.5 17.8 Z" fill="#8C919B"/>
+  <path d="M2.5 2.5 L12.5 14 L8.5 23.5 Z" fill="#CACDC8"/>
+  <path d="M5.2 5.2 L14.5 14 L12.4 14.6 L9.4 20.5 L11.5 14.4 Z" fill="#93A3FF"/>
+</svg>

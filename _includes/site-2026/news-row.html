@@ -1,2 +1,5 @@
 {%- assign d = include.item.date | append: '-01' %}
-<li class="row g12 rv"><time class="lead caps" datetime="{{ include.item.date }}">{{ d | date: '%b %Y' }}</time><p class="col">{{ include.item.text }}</p></li>
+<li class="row spot-row rv">
+  <time class="row-date" datetime="{{ include.item.date }}">{{ d | date: '%b %Y' }}</time>
+  <p class="row-body">{{ include.item.text }}</p>
+</li>
