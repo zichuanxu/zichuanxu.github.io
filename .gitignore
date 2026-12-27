@@ -33,3 +33,5 @@ CLAUDE.md
 
 # Local design docs / specs (not tracked)
 docs/
+.impeccable/
+.serena/
