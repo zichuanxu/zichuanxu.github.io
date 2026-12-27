@@ -1,8 +1,6 @@
-# zichuanxu.me
+# Personal homepage
 
-The source of my homepage, [zichuanxu.me](https://zichuanxu.me): research on LLM agents, publications, blog, and experience. It is a Jekyll site. GitHub Pages builds it from `master`, so a push to `master` publishes it.
-
-![The homepage's share card](images/og/site.png)
+The source of my homepage: research on LLM agents, publications, blog, and experience. It is a Jekyll site. GitHub Pages builds it from `master`, so a push to `master` publishes it.
 
 ## Run it locally
 
