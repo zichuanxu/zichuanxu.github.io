@@ -2,7 +2,7 @@
 locale                   : "en-US"
 title                    : "Zichuan Xu"
 name                     : "Zichuan Xu"
-description              : "Zichuan Xu's homepage for multi-agent learning, emergent communication, and practical AI systems."
+description              : "Zichuan Xu's homepage: research on LLM agents, publications, blog, and experience."
 url                      : https://zichuanxu.me
 baseurl                  : ""
 repository               : "zichuanxu/zichuanxu.github.io"
@@ -21,14 +21,11 @@ exclude:
   - .superpowers
   - vendor
   - node_modules
-  - package.json
-  - package-lock.json
   - Gemfile
   - Gemfile.lock
   - README.md
   - AGENTS.md
   - CLAUDE.md
-  - CONTRIBUTING.md
   - LICENSE
   - Dockerfile
   - docker-compose.yaml
