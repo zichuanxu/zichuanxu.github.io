@@ -1,5 +1,7 @@
-# Newest first. The homepage shows the first three; /news/ lists them all.
+# Newest first. The homepage shows the first four; /news/ lists them all.
 # date: YYYY-MM. text: HTML; link homepage sections as /#id so it works from /news/ too.
+- date: 2026-11
+  text: 'New blog post: <a href="/blog/learning-from-lauren-tan/">How Lauren Tan learned to trust an overnight merge</a>, on what a team built before letting coding agents merge their own fixes.'
 - date: 2026-11
   text: 'New blog post: <a href="/blog/closing-the-loop/">Closing the loop</a>, on how a simple rule beats an agent-written weight edit.'
 - date: 2026-11

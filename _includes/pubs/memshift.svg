@@ -1,0 +1,9 @@
+<svg class="graph-art" viewBox="0 0 236 137" aria-hidden="true">
+  <text class="t" x="12" y="22">Redefined values, % correct</text>
+  <text x="105" y="46" text-anchor="middle">Qwen rewrite</text><text x="187" y="46" text-anchor="middle">recompute</text>
+  <text x="12" y="75">missed</text><text x="12" y="116">noticed</text>
+  <rect class="ok" x="66" y="53" width="78" height="36" rx="6" fill-opacity=".08" /><rect class="ok" x="148" y="53" width="78" height="36" rx="6" fill-opacity=".34" />
+  <rect class="ok" x="66" y="93" width="78" height="36" rx="6" fill-opacity=".08" /><rect class="ok" x="148" y="93" width="78" height="36" rx="6" />
+  <text class="n" x="105" y="79" text-anchor="middle">7.5%</text><text class="n" x="187" y="79" text-anchor="middle">61.8%</text>
+  <text class="n" x="105" y="119" text-anchor="middle">6.7%</text><text class="n on" x="187" y="119" text-anchor="middle">99.7%</text>
+</svg>

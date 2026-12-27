@@ -336,9 +336,7 @@
 
     document.querySelectorAll('.zoom-figure').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const img = btn.querySelector('img');
-        if (!img) return;
-        const src = btn.dataset.full || img.src;
+        const src = btn.dataset.full;
         const title = btn.dataset.title || '';
         figImg.src = src;
         figImg.alt = title ? `Figure from ${title}` : '';
@@ -354,6 +352,424 @@
     });
   }
 
+  /* Fibonacci sphere: n evenly spaced points [x, y, z], for the monogram and the hero */
+  const spherePoints = (n) => Array.from({ length: n }, (_, i) => {
+    const y = 1 - (2 * (i + 0.5)) / n;
+    const r = Math.sqrt(1 - y * y);
+    const t = i * 2.399963;
+    return [Math.cos(t) * r, y, Math.sin(t) * r];
+  });
+
+  /* ------------------------------------------------------------------
+     Stippled forms, for the hero and the section headings. Each `make(n)` returns
+     about n points [x, y, z], grouped into strands that are drawn as one thread.
+     ------------------------------------------------------------------ */
+  const TAU = Math.PI * 2;
+  const times = (n, f) => Array.from({ length: Math.round(n) }, (_, i) => f(i));
+  const noise = (i) => { const h = Math.sin(i * 127.1 + 3.7) * 43758.5453; return h - Math.floor(h); };
+
+  const forms = {
+    // Memory. Hopf fibration: every ring is linked through every other ring
+    rings: { tilt: 0.62, make: (n) => times(32, (k) => {
+      const inner = k < 10;
+      const eta = inner ? 0.4 : 0.82;
+      const phase = TAU * (inner ? k / 10 : (k - 10) / 22);
+      return times(n / 32, (i) => {
+        const t = (TAU * i) / (n / 32 - 1);
+        const w = 1 - Math.sin(eta) * Math.sin(t + phase);
+        return [(Math.cos(eta) * Math.cos(t)) / w, (Math.sin(eta) * Math.cos(t + phase)) / w, (Math.cos(eta) * Math.sin(t)) / w];
+      });
+    }) },
+
+    // Tools. Four trunks from one point, each forking five times: 128 tips
+    coral: { tilt: 0.3, make: (n) => {
+      const strands = [];
+      const per = Math.round(n / 252);
+      const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const mix = (a, b, p, q) => a.map((v, i) => v * p + b[i] * q);
+      const grow = (from, dir, side, len, level) => {
+        const to = mix(from, dir, 1, len);
+        strands.push(times(per, (i) => mix(from, to, 1 - i / (per - 1), i / (per - 1))));
+        if (level === 5) return;
+        const up = cross(dir, side);
+        for (const sign of [-1, 1]) {
+          const bend = 0.42 + 0.26 * noise(strands.length);
+          const next = mix(dir, side, Math.cos(bend), sign * Math.sin(bend));
+          grow(to, next, mix(up, cross(next, up), Math.cos(0.4), Math.sin(0.4)), len * (0.74 + 0.16 * noise(strands.length + 400)), level + 1);
+        }
+      };
+      const q = Math.sqrt(1 / 3);
+      for (const [a, b, c] of [[q, q, q], [q, -q, -q], [-q, q, -q], [-q, -q, q]]) {
+        grow([0, 0, 0], [a, b, c], [a * Math.SQRT1_2, b * Math.SQRT1_2, -c * Math.SQRT2], 1, 0);
+      }
+      return strands;
+    } },
+
+    // Agent. Halvorsen attractor: three lobes, one path that never repeats
+    orbit: { tilt: 0.95, make: (n) => {
+      let [x, y, z] = [-1.48, -1.51, 2.04];
+      const path = [];
+      for (let i = 0; path.length < n; i++) {
+        const dx = -1.4 * x - 4 * y - 4 * z - y * y;
+        const dy = -1.4 * y - 4 * z - 4 * x - z * z;
+        const dz = -1.4 * z - 4 * x - 4 * y - x * x;
+        x += dx * 0.001; y += dy * 0.001; z += dz * 0.001;
+        // turn the (1,1,1) symmetry axis upright, so the lobes spin like a wheel
+        if (i > 4000 && i % 12 === 0) path.push([(x - y) / Math.SQRT2, (x + y + z) / Math.sqrt(3), (x + y - 2 * z) / Math.sqrt(6)]);
+      }
+      return [path];
+    } },
+
+    // Benchmark. Gyroid: one folded surface, sampled on a fixed grid and filled from the bottom up (4th value = fill order)
+    lattice: { tilt: 0.5, make: () => {
+      const pts = [];
+      const G = 32;
+      const L = 7.6;
+      for (let i = 0; i < G ** 3; i++) {
+        let p = [i % G, Math.floor(i / G) % G, Math.floor(i / G / G)].map((v) => (v / (G - 1) - 0.5) * L);
+        for (let step = 0; step < 3; step++) {
+          const [sn, cs] = [p.map(Math.sin), p.map(Math.cos)];
+          const g = sn[0] * cs[1] + sn[1] * cs[2] + sn[2] * cs[0];
+          if (!step && Math.abs(g) > 0.16) { p = null; break; }
+          const d = [cs[0] * cs[1] - sn[2] * sn[0], cs[1] * cs[2] - sn[0] * sn[1], cs[2] * cs[0] - sn[1] * sn[2]];
+          const m = g / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2);
+          p = p.map((v, a) => v - m * d[a]);
+        }
+        if (p) pts.push([[...p, -p[1]]]);
+      }
+      return pts;
+    } },
+
+    // Section headings
+    ripple: { tilt: 0.62, make: (n) => times(9, (k) => times((n * (k + 1)) / 45, (i) => {
+      const t = (TAU * i) / ((n * (k + 1)) / 45 - 1);
+      return [Math.cos(t) * (k + 1), 1.5 * Math.cos(k * 1.5) * (1 - k / 12), Math.sin(t) * (k + 1)];
+    })) },
+    pages: { tilt: 0.5, make: (n) => times(5, (k) => times(6, (row) => times(n / 30, (i) => {
+      const u = i / (n / 30 - 1);
+      const open = 0.3 + (k / 4) * 2.54 + (k / 4 - 0.5) * 1.1 * u * u;
+      return [u * Math.cos(open), -u * Math.sin(open), (row / 5 - 0.5) * 1.5];
+    }))).flat() },
+    knot: { tilt: 1.05, make: (n) => [times(n, (i) => {
+      const t = (TAU * i) / (n - 1);
+      const r = 1 + 0.42 * Math.cos(8 * t);
+      return [r * Math.cos(3 * t), 0.42 * Math.sin(8 * t), r * Math.sin(3 * t)];
+    })] },
+    spiral: { tilt: 0.6, make: (n) => times(2, (k) => times(n / 2, (i) => {
+      const u = i / (n / 2 - 1);
+      const t = u * TAU * 2.5 + k * Math.PI;
+      return [0.56 * Math.cos(t), 0.95 - 1.9 * u, 0.56 * Math.sin(t)];
+    })) },
+    seeds: { tilt: 0.95, make: (n) => times(n, (i) => {
+      const r = Math.sqrt((i + 0.5) / n);
+      return [[r * Math.cos(i * 2.399963), 0.45 * r * r, r * Math.sin(i * 2.399963), noise(i % 21)]]; // colour whole spiral arms
+    }) },
+    burst: { tilt: 0.3, make: (n) => spherePoints(48).map((d, k) => times(n / 48, (i) => {
+      const r = (0.18 + (0.82 * i) / (n / 48 - 1)) * (0.62 + 0.38 * noise(k));
+      return d.map((v) => v * r);
+    })) },
+  };
+
+  // Centre a form, fit it to the unit ball, and rank its dots: colouring rank < share
+  // lights whole strands one after another, and exactly that share of the dots.
+  function buildForm(name, n) {
+    const { tilt, make } = forms[name];
+    const strands = make(n);
+    const pts = strands.flat();
+    const mid = [0, 1, 2].map((a) => {
+      const v = pts.map((p) => p[a]);
+      return (Math.min(...v) + Math.max(...v)) / 2;
+    });
+    const fit = 1 / Math.max(...pts.map((p) => Math.hypot(p[0] - mid[0], p[1] - mid[1], p[2] - mid[2])));
+    const xyz = new Float32Array(pts.length * 3);
+    pts.forEach((p, i) => mid.forEach((m, a) => { xyz[i * 3 + a] = (p[a] - m) * fit; }));
+    const head = new Uint8Array(pts.length);
+    const order = [];
+    let at = 0;
+    strands.forEach((strand, k) => {
+      head[at] = 1;
+      strand.forEach((p, i) => order.push([p[3] ?? noise(k) + i * 1e-7, at + i]));
+      at += strand.length;
+    });
+    const rank = new Float32Array(pts.length);
+    order.sort((a, b) => a[0] - b[0]).forEach(([, i], r) => { rank[i] = r / pts.length; });
+    return { tilt, xyz, head, rank, count: pts.length };
+  }
+
+  // Draw a form at (x, y) with radius r, seen from above. `thread` is the opacity of the strand lines.
+  function drawForm(ctx, form, { xyz = form.xyz, x, y, r, spin, share, tone, ink, dot, thread }) {
+    const LEVELS = 5;
+    const paths = times(LEVELS * 2, () => new Path2D());
+    const lines = [new Path2D(), new Path2D()];
+    const [cs, sn, ct, st] = [Math.cos(spin), Math.sin(spin), Math.cos(form.tilt), Math.sin(form.tilt)];
+    let px = 0;
+    let py = 0;
+    for (let i = 0; i < form.count; i++) {
+      const x0 = xyz[i * 3];
+      const y0 = xyz[i * 3 + 1];
+      const z0 = xyz[i * 3 + 2];
+      const z1 = z0 * cs - x0 * sn;
+      const z = z1 * ct - y0 * st;
+      const near = Math.min(0.999, Math.max(0, (z + 1) / 2));
+      const zoom = r * (0.92 + 0.08 * z);
+      const sx = x + (x0 * cs + z0 * sn) * zoom;
+      const sy = y + (y0 * ct + z1 * st) * zoom;
+      const hot = form.rank[i] < share ? 1 : 0;
+      const size = dot * (0.6 + 0.7 * near) * (hot ? 1.12 : 1);
+      const path = paths[hot * LEVELS + Math.floor(near * LEVELS)];
+      path.moveTo(sx + size, sy);
+      path.arc(sx, sy, size, 0, TAU);
+      if (thread && !form.head[i]) {
+        lines[hot].moveTo(px, py);
+        lines[hot].lineTo(sx, sy);
+      }
+      px = sx;
+      py = sy;
+    }
+    ctx.lineWidth = 0.8;
+    lines.forEach((path, hot) => {
+      ctx.globalAlpha = thread * (hot ? 1 : 0.7);
+      ctx.strokeStyle = hot ? tone : ink;
+      ctx.stroke(path);
+    });
+    paths.forEach((path, k) => {
+      const hot = k >= LEVELS;
+      const near = (k % LEVELS) / (LEVELS - 1);
+      ctx.globalAlpha = hot ? 0.34 + 0.66 * near : 0.14 + 0.42 * near;
+      ctx.fillStyle = hot ? tone : ink;
+      ctx.fill(path);
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  const palette = () => {
+    const cs = getComputedStyle(root);
+    const css = (name) => cs.getPropertyValue(name).trim();
+    return { ink: css('--ink'), accent: css('--accent'), loss: css('--chart-b'), guide: css('--guide') };
+  };
+  // Match a canvas to its CSS size and the screen's pixel density
+  const fitCanvas = (canvas, ctx) => {
+    const d = Math.min(3, devicePixelRatio || 1);
+    canvas.width = Math.round(canvas.clientWidth * d);
+    canvas.height = Math.round(canvas.clientHeight * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  };
+
+  /* ------------------------------------------------------------------
+     Hero stage: the dots flow into the selected topic's form, then the
+     coloured share moves from the result's "before" to its "after".
+     ------------------------------------------------------------------ */
+  (() => {
+    const stage = document.querySelector('.stage');
+    const canvas = stage?.querySelector('canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!ctx) return;
+
+    const DOTS = 2600;
+    const MORPH = 1300;
+    const HOLD = 900;
+    const FILL = 1500;
+    const tabs = [...stage.querySelectorAll('[role="tab"]')];
+    const results = tabs.map((tab) => ({
+      from: tab.dataset.from / 100,
+      to: tab.dataset.to / 100,
+      loss: 'loss' in tab.dataset,
+      panel: document.getElementById(tab.getAttribute('aria-controls')),
+    }));
+    const built = {};
+    const formOf = (i) => (built[i] ??= buildForm(tabs[i].dataset.form, DOTS));
+
+    let active = 0;
+    let age = still ? Infinity : 0; // ms since the topic was selected
+    let start = new Float32Array(spherePoints(DOTS).flat()); // where the dots flow from
+    let spin = 0.5;
+    let clock = 0;
+    let frame = 0;
+    let last = 0;
+    let visible = true;
+    let color = {};
+
+    // the dots' positions right now, on their way from `start` to the form
+    function place(form) {
+      if (age >= MORPH) return form.xyz;
+      const held = start.length / 3;
+      const out = new Float32Array(form.count * 3);
+      for (let i = 0; i < form.count; i++) {
+        const t = Math.min(1, Math.max(0, (age - 400 * noise(i)) / (MORPH - 400)));
+        const m = t * t * (3 - 2 * t);
+        const s = Math.floor((i * held) / form.count) * 3;
+        for (let a = 0; a < 3; a++) out[i * 3 + a] = start[s + a] * (1 - m) + form.xyz[i * 3 + a] * m;
+      }
+      return out;
+    }
+
+    function draw() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const chips = Math.max(...tabs.map((tab) => tab.offsetWidth));
+      const r = Math.min(h * 0.49, (w - chips) * 0.47);
+      const cx = w - r - 4;
+      const cy = h / 2;
+      const { from, to, loss } = results[active];
+      const tone = loss ? color.loss : color.accent;
+      const t = Math.min(1, Math.max(0, (age - HOLD) / FILL));
+      ctx.clearRect(0, 0, w, h);
+
+      // topic lines fade out inside the form; pulses run along the selected one
+      tabs.forEach((tab, i) => {
+        const x0 = tab.offsetLeft + tab.offsetWidth + 7;
+        const y0 = tab.offsetTop + tab.offsetHeight / 2;
+        const x1 = cx - r * 0.42;
+        const y1 = cy + (i - (tabs.length - 1) / 2) * r * 0.2;
+        const xm = (x0 + x1) / 2;
+        const on = i === active;
+        const fade = ctx.createLinearGradient(x0, 0, x1, 0);
+        fade.addColorStop(0.35, on ? tone : color.guide);
+        fade.addColorStop(1, 'transparent');
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = fade;
+        ctx.lineWidth = on ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(xm, y0, xm, y1, x1, y1);
+        ctx.stroke();
+        if (!on || still) return;
+        ctx.fillStyle = tone;
+        for (let k = 0; k < 2; k++) {
+          const s = (clock * 0.00042 + k / 2) % 1;
+          const q = 1 - s;
+          ctx.globalAlpha = Math.sin(s * Math.PI);
+          ctx.beginPath();
+          ctx.arc(q ** 3 * x0 + 3 * q * s * xm + s ** 3 * x1, (q ** 3 + 3 * q * q * s) * y0 + (3 * q * s * s + s ** 3) * y1, 2.8, 0, TAU);
+          ctx.fill();
+        }
+      });
+
+      const form = formOf(active);
+      drawForm(ctx, form, {
+        xyz: place(form),
+        x: cx, y: cy, r, spin, tone,
+        ink: color.ink,
+        dot: r / 118,
+        share: from + (to - from) * (1 - (1 - t) ** 3),
+        thread: 0.3 * Math.min(1, Math.max(0, (age - MORPH * 0.7) / 600)),
+      });
+    }
+
+    function tick(time) {
+      if (!last || time - last >= 32) {
+        const dt = last ? Math.min(60, time - last) : 0;
+        last = time;
+        age += dt;
+        clock += dt;
+        spin += dt * 0.00026;
+        draw();
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function refresh() {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (document.hidden || !visible || !canvas.clientWidth) return;
+      color = palette();
+      fitCanvas(canvas, ctx);
+      draw();
+      if (!still) frame = requestAnimationFrame(tick);
+    }
+
+    function select(i, focus = false) {
+      const next = (i + tabs.length) % tabs.length;
+      if (next !== active && !still) {
+        start = place(formOf(active)).slice();
+        age = 0;
+      }
+      active = next;
+      tabs.forEach((tab, k) => {
+        const on = k === active;
+        tab.classList.toggle('on', on);
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        results[k].panel.hidden = !on;
+      });
+      if (focus) tabs[active].focus();
+      if (still) draw();
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        select(to, true);
+      });
+    });
+    stage.querySelectorAll('[data-step]').forEach((btn) => {
+      btn.addEventListener('click', () => select(active + Number(btn.dataset.step)));
+    });
+
+    new ResizeObserver(refresh).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    }).observe(canvas);
+    document.addEventListener('visibilitychange', refresh);
+    document.addEventListener('themechange', () => requestAnimationFrame(refresh));
+    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => requestAnimationFrame(refresh));
+    document.fonts?.ready.then(refresh);
+  })();
+
+  /* ------------------------------------------------------------------
+     Homepage section ornaments: one small form on each heading's line.
+     They turn only while the page scrolls.
+     ------------------------------------------------------------------ */
+  (() => {
+    if (!document.getElementById('about-me')) return;
+    const names = { news: 'ripple', publications: 'pages', blog: 'knot', experience: 'spiral', education: 'seeds', honors: 'burst' };
+    const arts = Object.entries(names).flatMap(([id, name]) => {
+      const rule = document.querySelector(`#${id} .sec-head .rule`);
+      if (!rule) return [];
+      const canvas = document.createElement('canvas');
+      canvas.className = 'sec-art';
+      canvas.setAttribute('aria-hidden', 'true');
+      rule.after(canvas);
+      return [{ canvas, ctx: canvas.getContext('2d'), form: buildForm(name, 600) }];
+    });
+
+    let color = palette();
+    let queued = false;
+    function draw() {
+      queued = false;
+      for (const { canvas, ctx, form } of arts) {
+        const box = canvas.getBoundingClientRect();
+        if (!box.width || (!still && (box.bottom < 0 || box.top > innerHeight))) continue;
+        const c = box.width / 2;
+        ctx.clearRect(0, 0, box.width, box.height);
+        drawForm(ctx, form, {
+          x: c, y: c, r: c - 2,
+          spin: still ? 0.6 : 0.6 + (box.top / innerHeight - 0.5) * 2.2,
+          share: 0.24, tone: color.accent, ink: color.ink, dot: c / 52, thread: 0.32,
+        });
+      }
+    }
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(draw);
+    };
+    const refresh = () => {
+      color = palette();
+      arts.forEach(({ canvas, ctx }) => fitCanvas(canvas, ctx));
+      queue();
+    };
+    refresh();
+    addEventListener('resize', refresh);
+    if (!still) addEventListener('scroll', queue, { passive: true });
+    document.addEventListener('themechange', () => requestAnimationFrame(refresh));
+    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => requestAnimationFrame(refresh));
+  })();
+
   /* ------------------------------------------------------------------
      Header animated Canvas monogram: mini rotating stippled orbital mark
      Fuses Between's stippled celestial sphere with a Klein-blue satellite.
@@ -366,15 +782,7 @@
     if (!ctx) return;
 
     const tau = Math.PI * 2;
-    const pts = [];
-    // Fibonacci sphere points for a crisp stippled miniature moon
-    const N = 84;
-    for (let i = 0; i < N; i++) {
-      const y = 1 - (2 * (i + 0.5)) / N;
-      const r = Math.sqrt(Math.max(0, 1 - y * y));
-      const t = i * 2.399963;
-      pts.push([Math.cos(t) * r, y, Math.sin(t) * r]);
-    }
+    const pts = spherePoints(84);
 
     let phase = 0.7;
     let scrollSpin = 0;

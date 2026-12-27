@@ -1,0 +1,8 @@
+<svg class="graph-art" viewBox="0 0 236 137" aria-hidden="true">
+  <text class="t" x="12" y="20">Points lost, 128 tools vs 8</text>
+  <text x="12" y="36">6 setups that often hit the cap</text>
+  <text x="12" y="60">1,024-token cap</text>
+  <rect class="loss" x="12" y="65" width="138" height="18" rx="4" /><text class="n" x="158" y="82">43.7</text>
+  <text x="12" y="102">16,384-token cap</text>
+  <rect class="loss" x="12" y="107" width="8.5" height="18" rx="4" /><text class="n" x="29" y="124">2.7</text>
+</svg>
