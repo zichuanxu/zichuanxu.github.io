@@ -27,6 +27,7 @@ Restart the server after editing `_config.yml`. `Gemfile.lock` is not tracked.
 - `_includes/site-2026/`: document head, header bar, footer, scripts, theme setup, and the news and post rows.
 - `_includes/pubs/`: one inline SVG result graphic per paper. `_includes/posts/<post>/`: figures for a post.
 - `assets/css/site-2026.css`: all styles. `assets/js/site-2026.js`: all interactions. `assets/js/ascii-ocean.js`: the whales in the page margins.
+- `files/`: PDFs linked from the site.
 - `images/tech/`: technology icons. `images/*-mark.png`: small emblems cropped from the full logos. `images/og/`: share cards.
 
 ## Conventions
