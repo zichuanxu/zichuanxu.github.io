@@ -1375,7 +1375,7 @@ html:has(#figure-view[open]) { overflow: hidden; }
   column-gap: var(--rail-gap);
   align-items: start;
 }
-.hon-group + .hon-group { margin-top: 22px; }
+.hon-group + .hon-group { margin-top: 30px; }
 .hon-label {
   display: flex;
   align-items: center;
@@ -1399,36 +1399,82 @@ html:has(#figure-view[open]) { overflow: hidden; }
   background: var(--plate);
   object-fit: contain;
 }
-.hon .mark { margin-right: 6px; }
 .hon { list-style: none; min-width: 0; }
-.hon li {
+.hon > li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: start;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.hon > li:first-child { border-top: 1px solid var(--rule); }
+.hon b {
+  display: block;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.hon p > b .ar { margin-left: 4px; }
+.hon p > span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.hon time, .scores time {
+  font: 400 13.5px/1.6 var(--font);
+  color: var(--mute);
+  white-space: nowrap;
+}
+/* emblem of the university, company or contest */
+.hon .lead {
+  width: 40px;
+  height: 40px;
+  padding: 5px;
+  margin: 1px 0 0;
+  border-radius: 10px;
+}
+.hon div { grid-column: 2 / -1; }
+.hon div ul { margin-top: 3px; list-style: none; }
+.hon div li {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 18px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--rule);
+  gap: 14px;
+  padding-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
 }
-.hon li:first-child { border-top: 1px solid var(--rule); }
-.hon b {
+
+/* exam results: the result leads, the exam explains it */
+.scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.75fr);
+  gap: 22px 18px;
+  padding: 18px 0 6px;
+  list-style: none;
+}
+.scores b {
+  display: block;
+  font: 400 44px/1 var(--display);
+  color: var(--accent);
+}
+.scores p {
+  margin-top: 6px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--ink);
 }
-.hon p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1px 10px;
-}
-.hon p > span {
+.scores time { margin-left: 4px; }
+.scores span {
+  display: block;
   font-size: 13.5px;
-  line-height: 1.45;
+  line-height: 1.5;
+  text-wrap: balance;
   color: var(--mute);
-}
-.hon time {
-  font: 400 13.5px/1.4 var(--font);
-  color: var(--mute);
-  white-space: nowrap;
 }
 
 /* =========================================================================
@@ -1975,7 +2021,9 @@ body.read { --wrap: 760px; }
     gap: 6px;
   }
   .hon-label { padding-top: 0; }
-  .hon li { gap: 12px; }
+  .hon > li { grid-template-columns: 40px minmax(0, 1fr); }
+  .hon > li > time { grid-column: 2; }
+  .scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .lost .wrap { grid-template-columns: minmax(0, 1fr); }
   .lost-fig { width: 156px; }
