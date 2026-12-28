@@ -38,6 +38,7 @@ Restart the server after editing `_config.yml`. `Gemfile.lock` is not tracked.
 - **Canvas drawings** read their colours from the CSS tokens and redraw on the `themechange` event.
 - **Header links** in `bar.html` must follow the order of the homepage sections, or the scroll highlight is wrong.
 - **Hero topics** are the tabs in `about.html`. `data-form` names a form in `site-2026.js`; `data-from` and `data-to` are the result, in percent.
+- **Logos** sit straight on the page, with no plate, so they need transparent backgrounds. In dark mode, `class="deep"` lightens a logo; SVG logos can carry their own `prefers-color-scheme: dark` colours, which also follow the theme button.
 - **Technology icons** with near-black brand colours need `class="mono"`, so they stay visible on hover in dark mode.
 - **Cache:** CSS and JS links carry `?v=<build time>`, so there are no version numbers to bump.
 
