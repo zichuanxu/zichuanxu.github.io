@@ -16,6 +16,8 @@
   --plate: #FFFFFF;
   /* technology icons: at rest, and near-black ones on hover */
   --icon-ink: brightness(0); --icon-mono: none;
+  /* logos in deep colours, lightened on the dark page */
+  --logo-deep: none;
   --ink: #1F201E;
   --ink-2: #3B3D3A; /* long-form secondary text, >10:1 on paper */
   --mute: #5E615F;  /* 5.6:1 on paper */
@@ -64,6 +66,7 @@
   --card: #1C1E22;
   --plate: #F3F3EF;
   --icon-ink: brightness(0) invert(1); --icon-mono: brightness(0) invert(1);
+  --logo-deep: contrast(0.6) brightness(1.85);
   --ink: #ECECE7;
   --ink-2: #C9CAC5;
   --mute: #A3A6A4;
@@ -100,6 +103,7 @@
     --card: #1C1E22;
     --plate: #F3F3EF;
   --icon-ink: brightness(0) invert(1); --icon-mono: brightness(0) invert(1);
+  --logo-deep: contrast(0.6) brightness(1.85);
     --ink: #ECECE7;
     --ink-2: #C9CAC5;
     --mute: #A3A6A4;
@@ -1432,10 +1436,13 @@ html:has(#figure-view[open]) { overflow: hidden; }
 .hon .lead {
   width: 40px;
   height: 40px;
-  padding: 5px;
+  padding: 0;
   margin: 1px 0 0;
-  border-radius: 10px;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }
+.hon .deep { filter: var(--logo-deep); }
 .hon div { grid-column: 2 / -1; }
 .hon div ul { margin-top: 3px; list-style: none; }
 .hon div li {
